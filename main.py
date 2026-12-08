@@ -16,8 +16,8 @@ Method (deterministic, offline, stdlib only):
     calibrated quantile q* = q10 - correction. The final case (the
     next 24h, after 2026-12-08) is never in the fit.
   * Backtest (rolling origin, last 30 days, expanding window, same code
-    path): CQR coverage 0.17 at the 0.10 target (raw q10: 0.30),
-    mean pinball 0.0129 (raw q10: 0.0144). The conformal widening
+    path): CQR coverage 0.17 at the 0.10 target (raw q10: 0.33),
+    mean pinball 0.0129 (raw q10: 0.0160). The conformal widening
     halves the coverage error and beats the uncalibrated quantile.
   * Levels: the reason cites the two lowest recent daily lows, computed
     from the embedded candles (Dec 4 capitulation wick $52.02, Dec 5

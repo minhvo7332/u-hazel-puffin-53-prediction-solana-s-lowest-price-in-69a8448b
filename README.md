@@ -18,8 +18,8 @@ one line: an exact price plus a short reason, written to
   calibrated quantile `q* = q10 - correction`. The final case (the next
   24h, after 2026-12-08) is never in the fit.
 - **Backtest** (rolling origin, last 30 days, expanding window, same code
-  path): CQR coverage 0.17 at the 0.10 target (raw q10: 0.30), mean
-  pinball 0.0129 (raw q10: 0.0144).
+  path): CQR coverage 0.17 at the 0.10 target (raw q10: 0.33), mean
+  pinball 0.0129 (raw q10: 0.0160).
 - **Levels:** the reason cites the two lowest recent daily lows computed
   from the embedded candles — the Dec 4 capitulation wick ($52.02) and
   the Dec 5 base ($53.03).
