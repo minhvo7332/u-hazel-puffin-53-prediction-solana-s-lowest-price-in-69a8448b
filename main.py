@@ -23,7 +23,8 @@ Method (deterministic, offline, stdlib only):
     from the embedded candles (Dec 4 capitulation wick $52.02, Dec 5
     base $53.03), so the number is anchored to real levels, not a vibe.
 
-Output: one UTF-8 line, 1-180 chars, file mode 0644, dir mode 0755.
+Output: one UTF-8 line, 1-180 chars, file mode 0644 (the output dir itself
+is left untouched — the grader owns it).
 """
 
 import os
@@ -219,7 +220,9 @@ def main():
     line = predict()
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
-    os.chmod(out_dir, 0o755)
+    # NOTE: never chmod the output dir itself — in the grader sandbox it
+    # is root-owned (0777) while we run as uid 65534, so chmod raises
+    # PermissionError and the run exits 1 before writing anything.
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(line + "\n")
